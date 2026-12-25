@@ -1,0 +1,12 @@
+### Node ###
+node_modules/
+
+# dotenv environment variables file
+.env
+.envrc
+
+### VisualStudioCode ###
+.vscode/
+
+# Local History for Visual Studio Code
+.history/
