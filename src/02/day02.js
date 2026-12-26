@@ -1,7 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import { parseLines, readText } from '../lib/io.js';
 
-/** @param {string} input */
 export function part1(input) {
   const rows = parseLines(input);
   const rowFn = (line) => {
@@ -13,7 +12,6 @@ export function part1(input) {
   return processRows(rows, rowFn);
 }
 
-/** @param {string} input */
 export function part2(input) {
   const rows = parseLines(input);
   const rowFn = (line) => {
@@ -34,10 +32,6 @@ export function part2(input) {
   return processRows(rows, rowFn);
 }
 
-/**
- * @param {string[]} rows
- * @param {(row: string) => number} rowFn
- */
 function processRows(rows, rowFn) {
   return rows.map(rowFn).reduce((acc, x) => acc + x);
 }

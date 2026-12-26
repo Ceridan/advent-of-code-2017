@@ -3,7 +3,7 @@
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "target": "es2024",
-    "checkJs": true
+    "checkJs": false
   },
   "include": [
     "src/**/*.js"

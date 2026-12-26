@@ -1,7 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import { readText } from '../lib/io.js';
 
-/** @param {string} input */
 export function part1(input) {
   let digits = input.trim().split('').map(Number);
   digits.push(digits[0]);
@@ -14,7 +13,6 @@ export function part1(input) {
   return total;
 }
 
-/** @param {string} input */
 export function part2(input) {
   const digits = input.trim().split('').map(Number);
   const mid = Math.floor(digits.length / 2);

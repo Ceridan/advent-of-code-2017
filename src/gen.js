@@ -52,12 +52,10 @@ async function main() {
   const codeTemplate = `import { fileURLToPath } from 'node:url';
 import { readText } from '../lib/io.js';
 
-/** @param {string} _input */
 export function part1(_input) {
   return 0;
 }
 
-/** @param {string} _input */
 export function part2(_input) {
   return 0;
 }
