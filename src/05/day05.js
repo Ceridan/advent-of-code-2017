@@ -2,7 +2,7 @@ import { fileURLToPath } from 'node:url';
 import { parseInts, readText } from '../lib/io.js';
 
 export function part1(input) {
-  let jumps = parseInts(input);
+  const jumps = parseInts(input);
   let idx = 0;
   let steps = 0;
   while (idx >= 0 && idx < jumps.length) {
@@ -13,7 +13,7 @@ export function part1(input) {
 }
 
 export function part2(input) {
-  let jumps = parseInts(input);
+  const jumps = parseInts(input);
   let idx = 0;
   let steps = 0;
   while (idx >= 0 && idx < jumps.length) {
