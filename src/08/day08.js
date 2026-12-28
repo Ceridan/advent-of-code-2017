@@ -16,7 +16,14 @@ const Operation = Object.freeze({
 });
 
 class Instruction {
-  constructor({ register, operation, value, condition, condRegister, condValue }) {
+  constructor({
+    register,
+    operation,
+    value,
+    condition,
+    condRegister,
+    condValue,
+  }) {
     this.register = register;
     this.operation = operation;
     this.value = value;
@@ -29,22 +36,34 @@ class Instruction {
     const condRegValue = registers.get(this.condRegister) ?? 0;
     switch (this.condition) {
       case Condition.EQ:
-        if (condRegValue === this.condValue) { break; }
+        if (condRegValue === this.condValue) {
+          break;
+        }
         return;
       case Condition.NE:
-        if (condRegValue !== this.condValue) { break; }
+        if (condRegValue !== this.condValue) {
+          break;
+        }
         return;
       case Condition.LT:
-        if (condRegValue < this.condValue) { break; }
+        if (condRegValue < this.condValue) {
+          break;
+        }
         return;
       case Condition.LE:
-        if (condRegValue <= this.condValue) { break; }
+        if (condRegValue <= this.condValue) {
+          break;
+        }
         return;
       case Condition.GT:
-        if (condRegValue > this.condValue) { break; }
+        if (condRegValue > this.condValue) {
+          break;
+        }
         return;
       case Condition.GE:
-        if (condRegValue >= this.condValue) { break; }
+        if (condRegValue >= this.condValue) {
+          break;
+        }
         return;
     }
 
@@ -73,7 +92,9 @@ class Instruction {
 }
 
 export function part1(input) {
-  const instructions = parseLines(input).map((line) => Instruction.parseInstruction(line));
+  const instructions = parseLines(input).map((line) =>
+    Instruction.parseInstruction(line),
+  );
   const registers = new Map();
   for (const instr of instructions) {
     instr.apply(registers);
@@ -82,7 +103,9 @@ export function part1(input) {
 }
 
 export function part2(input) {
-  const instructions = parseLines(input).map((line) => Instruction.parseInstruction(line));
+  const instructions = parseLines(input).map((line) =>
+    Instruction.parseInstruction(line),
+  );
   const registers = new Map();
   let highest = 0;
   for (const instr of instructions) {

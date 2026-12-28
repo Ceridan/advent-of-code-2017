@@ -13,8 +13,7 @@ export function part2(input) {
 function validatePassphrases(input, wordFn) {
   return parseLines(input)
     .map((line) => line.split(' ').map(wordFn))
-    .filter((pp) => pp.length === (new Set(pp)).size)
-    .length;
+    .filter((pp) => pp.length === new Set(pp).size).length;
 }
 
 function main() {

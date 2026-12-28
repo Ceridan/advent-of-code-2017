@@ -37,7 +37,11 @@ function balance(programs, node, diff) {
     }
   }
   const overloaded = programs.get(overloadedName);
-  return balance(programs, overloaded.name, overloaded.totalWeight - expectedWeight);
+  return balance(
+    programs,
+    overloaded.name,
+    overloaded.totalWeight - expectedWeight,
+  );
 }
 
 function calculateTotalWeight(programs, node) {
@@ -68,7 +72,7 @@ function parseInput(input) {
     const parts = line.split(' -> ');
     const [name, weight] = parts[0].split(' ');
     const wt = Number.parseInt(weight.slice(1, -1), 10);
-    const children = (parts.length > 1) ? parts[1].split(', ') : [];
+    const children = parts.length > 1 ? parts[1].split(', ') : [];
     map.set(name, { name, weight: wt, children });
   }
 

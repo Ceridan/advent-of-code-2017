@@ -18,7 +18,7 @@ export function part2(input) {
   let steps = 0;
   while (idx >= 0 && idx < jumps.length) {
     const offset = jumps[idx];
-    jumps[idx] += (offset >= 3) ? -1 : 1;
+    jumps[idx] += offset >= 3 ? -1 : 1;
     idx += offset;
     steps++;
   }

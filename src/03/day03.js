@@ -1,7 +1,16 @@
 import { fileURLToPath } from 'node:url';
 import { readText } from '../lib/io.js';
 
-const NEIGHBORS = [[-1, 0], [-1, -1], [0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1]];
+const NEIGHBORS = [
+  [-1, 0],
+  [-1, -1],
+  [0, -1],
+  [1, -1],
+  [1, 0],
+  [1, 1],
+  [0, 1],
+  [-1, 1],
+];
 
 export function part1(input) {
   if (input == 1) {
@@ -16,7 +25,10 @@ export function part1(input) {
 
 export function part2(input) {
   const memory = new Map([['0,0', 1]]);
-  let x = 0, y = 0, dx = 0, dy = -1;
+  let x = 0,
+    y = 0,
+    dx = 0,
+    dy = -1;
 
   while (true) {
     if (!memory.has(`${x - dy},${y + dx}`)) {
