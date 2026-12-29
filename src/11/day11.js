@@ -13,24 +13,21 @@ const DIRECTIONS = new Map([
 
 export function part1(input) {
   const path = input.trim().split(',');
-  let s = 0,
-    q = 0,
-    r = 0;
-  for (const p of path) {
-    const [ds, dq, dr] = DIRECTIONS.get(p);
-    s += ds;
-    q += dq;
-    r += dr;
-  }
-  return Math.max(Math.abs(s), Math.abs(q), Math.abs(r));
+  const { distance } = followPath(path);
+  return distance;
 }
 
 export function part2(input) {
   const path = input.trim().split(',');
+  const { longest } = followPath(path);
+  return longest;
+}
+
+function followPath(path) {
   let s = 0,
     q = 0,
-    r = 0;
-  let longest = 0;
+    r = 0,
+    longest = 0;
   for (const p of path) {
     const [ds, dq, dr] = DIRECTIONS.get(p);
     s += ds;
@@ -38,7 +35,8 @@ export function part2(input) {
     r += dr;
     longest = Math.max(longest, Math.abs(s), Math.abs(q), Math.abs(r));
   }
-  return longest;
+  const distance = Math.max(Math.abs(s), Math.abs(q), Math.abs(r));
+  return { distance, longest };
 }
 
 function main() {
