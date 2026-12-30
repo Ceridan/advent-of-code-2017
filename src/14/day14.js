@@ -16,6 +16,7 @@ export function part1(input) {
     .reduce((acc, len) => acc + len);
   return used;
 }
+
 export function part2(input) {
   const grid = buildHashGrid(input.trim());
   const visited = new Set();
