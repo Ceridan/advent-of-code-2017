@@ -50,22 +50,25 @@ function dance(programs, move) {
   const type = move.slice(0, 1);
   const data = move.slice(1);
   switch (type) {
-    case 's':
+    case 's': {
       const spin = Number(data);
       programs = [
         ...programs.slice(-spin),
         ...programs.slice(0, programs.length - spin),
       ];
       break;
-    case 'x':
+    }
+    case 'x': {
       const [xi, xj] = data.split('/').map(Number);
       swap(programs, xi, xj);
       break;
-    case 'p':
+    }
+    case 'p': {
       const [a, b] = data.split('/');
       const [pi, pj] = [programs.indexOf(a), programs.indexOf(b)];
       swap(programs, pi, pj);
       break;
+    }
   }
   return programs;
 }
